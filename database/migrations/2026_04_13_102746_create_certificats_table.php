@@ -10,7 +10,7 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('certificats', function (Blueprint $table) {
+        Schema::create('certificates', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignId('song_id')->unique();
             $table->timestamp('issued_at')->useCurrent();
@@ -22,6 +22,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('certificats');
+        Schema::dropIfExists('certificates');
     }
 };
